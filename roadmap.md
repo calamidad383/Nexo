@@ -1,9 +1,5 @@
 # LicenseHub 565 — trabajo actual
 
-- [x] Completar diseño del panel y fondos coordinados de aplicación, comunidad y NEXO.
-- [x] Añadir perfiles privados con nombre, organización, descripción y enlaces opcionales.
-- [x] Verificar creación, pausa y persistencia de planes y perfiles con una cuenta de prueba.
-- [ ] Guardar primera versión y los documentos originales en calamidad383/Nexo.
 - [ ] Crear secciones de Discord: espera permisos «Gestionar canales» y «Gestionar roles» para NEXO.
 - [ ] Revisar invitación a otro servidor: espera su enlace; NEXO ya pertenece a Calamidad383.
 - [ ] Aplicar fondos dentro de Discord: espera permisos y funciones de personalización del servidor.
