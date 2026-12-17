@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797137422625,
+      "tag": "0000_create_licensehub_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797277272684,
+      "tag": "0001_create_private_profiles",
+      "breakpoints": true
+    }
+  ]
+}

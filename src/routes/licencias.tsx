@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { KeyRound, ArrowRight } from 'lucide-react';
+import { Shell, PageTitle, EmptyState } from '@/components/licensehub/shell';
+import { meta } from '@/lib/licensehub';
+export const Route = createFileRoute('/licencias')({ head: () => ({ meta: meta('Licencias y clientes', 'Licencias de Discord ligadas a pagos verificados.') }), component: Licenses });
+function Licenses() { return <Shell><PageTitle eyebrow="ACCESO PREMIUM" title="Licencias y clientes" description="Un pago verificado. Una licencia. El acceso que corresponde."/><section className="panel"><div className="panel-heading"><h2>Licencias</h2><span className="tag">SIN ACTIVACIONES</span></div><EmptyState title="Todavía no hay licencias" description="La emisión de licencias y la gestión de clientes aún no están habilitadas. No se muestran usuarios ni ventas ficticias." icon={KeyRound}/><div className="panel-note"><Link className="text-link" to="/planes">Empieza creando tus planes <ArrowRight size={16}/></Link></div></section><div className="notice"><KeyRound size={22}/><div><strong>La cancelación no es un reembolso</strong><p>El diseño contempla conservar el acceso hasta el final del periodo pagado al cancelar una renovación. Las políticas definitivas deben confirmarse antes de activar ventas.</p></div></div></Shell>; }
