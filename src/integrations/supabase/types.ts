@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      discord_links: {
+        Row: {
+          code_expires_at: string
+          code_hash: string
+          created_at: string
+          guild_id: string | null
+          id: string
+          linked_at: string | null
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code_expires_at: string
+          code_hash: string
+          created_at?: string
+          guild_id?: string | null
+          id?: string
+          linked_at?: string | null
+          owner_id: string
+        }
+        Update: {
+          code_expires_at?: string
+          code_hash?: string
+          created_at?: string
+          guild_id?: string | null
+          id?: string
+          linked_at?: string | null
+          owner_id?: string
+        }
+        Relationships: []
+      }
       plans: {
         Row: {
           active: boolean

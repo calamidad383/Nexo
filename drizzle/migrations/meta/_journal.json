@@ -15,6 +15,13 @@
       "when": 1797277272684,
       "tag": "0001_create_private_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797564438597,
+      "tag": "0002_create_discord_links",
+      "breakpoints": true
     }
   ]
 }

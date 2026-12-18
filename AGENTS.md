@@ -35,3 +35,6 @@ use the editor.
 - Keep account data in Lovable Cloud; do not persist business data in browser storage.
 - Display unconfigured payments, licenses and installers as unavailable; never substitute fictional activity for live records.
 - Keep reusable dashboard presentation in src/components/licensehub and public sections as separate TanStack routes for direct navigation.
+- Verify the Ed25519 signature of every Discord interaction over the raw body before parsing it or touching the database, because the endpoint is public.
+- Create a guild-to-account link only from a signed Discord interaction that spends a one-time code; the app never writes guild ids itself, so nobody can claim a server they do not manage.
+- Keep the phone app under expo/ on the same Lovable Cloud accounts and data as the web panel.

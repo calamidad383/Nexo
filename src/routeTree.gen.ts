@@ -20,6 +20,8 @@ import { Route as PagosRouteImport } from './routes/pagos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanesRouteImport } from './routes/_authenticated/planes'
+import { Route as AuthenticatedVinculoRouteImport } from './routes/_authenticated/vinculo'
+import { Route as ApiPublicDiscordInteractionsRouteImport } from './routes/api/public/discord/interactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -75,6 +77,17 @@ const AuthenticatedPlanesRoute = AuthenticatedPlanesRouteImport.update({
   path: '/planes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVinculoRoute = AuthenticatedVinculoRouteImport.update({
+  id: '/vinculo',
+  path: '/vinculo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiPublicDiscordInteractionsRoute =
+  ApiPublicDiscordInteractionsRouteImport.update({
+    id: '/api/public/discord/interactions',
+    path: '/api/public/discord/interactions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +100,8 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/planes': typeof AuthenticatedPlanesRoute
+  '/vinculo': typeof AuthenticatedVinculoRoute
+  '/api/public/discord/interactions': typeof ApiPublicDiscordInteractionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +114,8 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/planes': typeof AuthenticatedPlanesRoute
+  '/vinculo': typeof AuthenticatedVinculoRoute
+  '/api/public/discord/interactions': typeof ApiPublicDiscordInteractionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +130,8 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/planes': typeof AuthenticatedPlanesRoute
+  '/_authenticated/vinculo': typeof AuthenticatedVinculoRoute
+  '/api/public/discord/interactions': typeof ApiPublicDiscordInteractionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +146,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/perfil'
     | '/planes'
+    | '/vinculo'
+    | '/api/public/discord/interactions'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +160,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/perfil'
     | '/planes'
+    | '/vinculo'
+    | '/api/public/discord/interactions'
   id:
     | '__root__'
     | '/'
@@ -152,6 +175,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/perfil'
     | '/_authenticated/planes'
+    | '/_authenticated/vinculo'
+    | '/api/public/discord/interactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -164,6 +189,7 @@ export interface RootRouteChildren {
   LicenciasRoute: typeof LicenciasRoute
   PagosRoute: typeof PagosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicDiscordInteractionsRoute: typeof ApiPublicDiscordInteractionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -245,17 +271,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlanesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/vinculo': {
+      id: '/_authenticated/vinculo'
+      path: '/vinculo'
+      fullPath: '/vinculo'
+      preLoaderRoute: typeof AuthenticatedVinculoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/discord/interactions': {
+      id: '/api/public/discord/interactions'
+      path: '/api/public/discord/interactions'
+      fullPath: '/api/public/discord/interactions'
+      preLoaderRoute: typeof ApiPublicDiscordInteractionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedPlanesRoute: typeof AuthenticatedPlanesRoute
+  AuthenticatedVinculoRoute: typeof AuthenticatedVinculoRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedPlanesRoute: AuthenticatedPlanesRoute,
+  AuthenticatedVinculoRoute: AuthenticatedVinculoRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -271,6 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   LicenciasRoute: LicenciasRoute,
   PagosRoute: PagosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicDiscordInteractionsRoute: ApiPublicDiscordInteractionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
