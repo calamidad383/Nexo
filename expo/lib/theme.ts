@@ -11,7 +11,7 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-// LicenseHub is a night control room: one deep navy ground in both appearances, electric blue for what is ready.
+// Nexora is a night control room: one deep navy ground in both appearances, electric blue for what is ready.
 export const palette = {
   light: {
     background: "#0a1226",

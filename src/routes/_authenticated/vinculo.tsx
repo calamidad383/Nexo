@@ -11,7 +11,7 @@ const linkOptions = () => queryOptions({ queryKey: ['discord-link'], queryFn: ()
 
 export const Route = createFileRoute('/_authenticated/vinculo')({
   loader: ({ context }) => context.queryClient.ensureQueryData(linkOptions()),
-  head: () => ({ meta: meta('Vincular servidor', 'Vincula tu servidor de Discord con tu cuenta de LicenseHub 565 mediante un código temporal.') }),
+  head: () => ({ meta: meta('Vincular servidor', 'Vincula tu servidor de Discord con tu cuenta de Nexora mediante un código temporal.') }),
   component: LinkServer,
   errorComponent: LinkError,
   notFoundComponent: () => <Shell><p>No encontramos esta página.</p></Shell>,
@@ -38,14 +38,14 @@ function LinkServer() {
       <section className="panel">
         <div className="panel-heading"><h2><Bot size={20}/> Estado</h2><span className={`status ${link.linked ? 'good' : 'neutral'}`}>{link.linked ? 'Vinculado' : 'Sin vincular'}</span></div>
         {link.linked ? <p className="panel-note"><CircleCheck size={15}/> Tu servidor quedó vinculado{linkedDate ? ` el ${linkedDate}` : ''}. NEXO mostrará allí tus planes activos.</p> : <p className="panel-note">Todavía no hay ningún servidor vinculado a tu cuenta.</p>}
-        {code.data ? <div className="link-code" role="status"><span>Tu código</span><strong>{code.data.code}</strong><p>Caduca en {LINK_CODE_TTL_MINUTES} minutos y solo sirve una vez. En Discord escribe: <code>/licensehub vincular codigo:{code.data.code}</code></p></div> : null}
+        {code.data ? <div className="link-code" role="status"><span>Tu código</span><strong>{code.data.code}</strong><p>Caduca en {LINK_CODE_TTL_MINUTES} minutos y solo sirve una vez. En Discord escribe: <code>/nexora vincular codigo:{code.data.code}</code></p></div> : null}
         {(code.error || unlink.error) && <p className="form-error" role="alert">{code.error?.message ?? unlink.error?.message}</p>}
         <div className="button-row"><button className="button primary" disabled={code.isPending} onClick={() => code.mutate()}><KeyRound size={17}/>{code.isPending ? 'Generando…' : code.data ? 'Generar otro código' : 'Generar código'}</button>{link.linked && <button className="button" disabled={unlink.isPending} onClick={() => unlink.mutate()}><Link2Off size={16}/>{unlink.isPending ? 'Quitando…' : 'Quitar vínculo'}</button>}</div>
       </section>
       <section className="panel">
         <div className="panel-heading"><h2>Cómo funciona</h2></div>
-        {['Genera un código en esta página.', 'En tu servidor, escribe /licensehub vincular y pega el código.', 'Usa /licensehub planes para mostrar tus planes activos.'].map((step, index) => <div className="simple-row" key={step}><span className="step-number">{`0${index + 1}`}</span>{step}</div>)}
-        <p className="panel-note">El comando /licensehub aparecerá en Discord cuando se active la recepción de comandos de NEXO. Los cobros siguen desactivados.</p>
+        {['Genera un código en esta página.', 'En tu servidor, escribe /nexora vincular y pega el código.', 'Usa /nexora planes para mostrar tus planes activos.'].map((step, index) => <div className="simple-row" key={step}><span className="step-number">{`0${index + 1}`}</span>{step}</div>)}
+        <p className="panel-note">El comando /nexora aparecerá en Discord cuando se active la recepción de comandos de NEXO. Los cobros siguen desactivados.</p>
       </section>
     </div>
   </Shell>;

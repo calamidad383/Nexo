@@ -38,3 +38,6 @@ use the editor.
 - Verify the Ed25519 signature of every Discord interaction over the raw body before parsing it or touching the database, because the endpoint is public.
 - Create a guild-to-account link only from a signed Discord interaction that spends a one-time code; the app never writes guild ids itself, so nobody can claim a server they do not manage.
 - Keep the phone app under expo/ on the same Lovable Cloud accounts and data as the web panel.
+
+- Build installers only in GitHub Actions (.github/workflows/release.yml) from a v* tag and link downloads to the latest release, so every file offered is one that was really compiled.
+- Keep the desktop shell in electron/ with public values only; it serves the web build locally and never carries private keys.

@@ -66,12 +66,12 @@ export function formatPlansMessage(plans: { name: string; price_cents: number; c
 
 // One command with subcommands, so it never collides with the other commands NEXO already has.
 export const licensehubCommand = {
-  name: 'licensehub',
-  description: 'Planes y vínculo de este servidor con LicenseHub 565',
+  name: 'nexora',
+  description: 'Planes y vínculo de este servidor con Nexora',
   type: 1,
   options: [
     { type: 1, name: 'planes', description: 'Muestra los planes preparados para este servidor' },
-    { type: 1, name: 'estado', description: 'Indica si este servidor está vinculado a LicenseHub' },
-    { type: 1, name: 'vincular', description: 'Vincula este servidor con tu cuenta de LicenseHub', options: [{ type: 3, name: 'codigo', description: 'Código generado en la aplicación', required: true }] },
+    { type: 1, name: 'estado', description: 'Indica si este servidor está vinculado a Nexora' },
+    { type: 1, name: 'vincular', description: 'Vincula este servidor con tu cuenta de Nexora', options: [{ type: 3, name: 'codigo', description: 'Código generado en la aplicación', required: true }] },
   ],
 } as const;

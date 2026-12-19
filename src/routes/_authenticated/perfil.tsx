@@ -11,7 +11,7 @@ const profileOptions = () => queryOptions({ queryKey: ['profile'], queryFn: () =
 
 export const Route = createFileRoute('/_authenticated/perfil')({
   loader: ({ context }) => context.queryClient.ensureQueryData(profileOptions()),
-  head: () => ({ meta: meta('Mi perfil', 'Gestiona tu nombre, organización, descripción y enlaces privados en LicenseHub 565.') }),
+  head: () => ({ meta: meta('Mi perfil', 'Gestiona tu nombre, organización, descripción y enlaces privados en Nexora.') }),
   component: Profile,
   errorComponent: ProfileError,
   notFoundComponent: () => <Shell><p>No encontramos esta página.</p></Shell>,
@@ -65,7 +65,7 @@ function Profile() {
         <form className="profile-form" onSubmit={submit} onChange={() => { if (mutation.isSuccess) mutation.reset(); }}>
           <label>Nombre visible<input name="display_name" required maxLength={80} defaultValue={values.display_name} autoComplete="name" placeholder="Tu nombre o alias"/></label>
           <label>Organización<input name="organization" maxLength={100} defaultValue={values.organization} autoComplete="organization" placeholder="Tu proyecto o comunidad"/></label>
-          <label>Descripción<textarea name="bio" rows={5} maxLength={500} defaultValue={values.bio} placeholder="Qué construyes y qué quieres conseguir con LicenseHub"/></label>
+          <label>Descripción<textarea name="bio" rows={5} maxLength={500} defaultValue={values.bio} placeholder="Qué construyes y qué quieres conseguir con Nexora"/></label>
           <label>Usuario de Discord<input name="discord_username" maxLength={80} defaultValue={values.discord_username} autoComplete="off" placeholder="Tu usuario, sin contraseña ni token"/></label>
           <div className="form-row">
             <label>Sitio web <span className="optional">Opcional</span><input name="website_url" type="url" maxLength={2048} defaultValue={values.website_url} autoComplete="url" placeholder="https://tusitio.com"/></label>

@@ -155,7 +155,7 @@
   }
 }
 
-/* LicenseHub dashboard: shared visual tokens and layouts. */
+/* Nexora dashboard: shared visual tokens and layouts. */
 :root {
   --background: oklch(.976 .004 260);
   --foreground: oklch(.26 .027 260);
@@ -188,6 +188,7 @@ h1,h2,h3,p { margin:0; }
 .brand small { font-size:11px; font-weight:500; color:var(--lh-sidebar-text); margin-left:3px; }
 .brand-symbol { display:flex; align-items:center; justify-content:center; width:35px; height:35px; border-radius:10px; background:var(--primary); font-size:20px; letter-spacing:-3px; padding-right:3px; }
 .brand-symbol span { opacity:.65; }
+.brand-logo { width:35px; height:35px; border-radius:10px; }
 .workspace { display:flex; align-items:center; gap:10px; margin:29px 0; padding:13px 10px; border:1px solid oklch(1 0 0 / .1); border-radius:9px; font-size:12px; color:var(--lh-white); }
 .workspace > div { flex:1; min-width:0; font-weight:500; }
 .workspace small,.account small { display:block; font-size:10px; color:var(--lh-sidebar-text); font-weight:400; }

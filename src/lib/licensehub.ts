@@ -23,5 +23,6 @@ export const profileSchema = z.object({
   github_url: optionalHttpUrl,
 });
 export function money(cents: number, currency = 'USD') { return new Intl.NumberFormat('es', { style: 'currency', currency }).format(cents / 100); }
-export const releaseUrl = 'https://github.com/calamidad383/Nexo/releases';
-export const meta = (title: string, description: string) => [{ title: `${title} · LicenseHub 565` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} · LicenseHub 565` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }];
+export const releaseUrl = 'https://github.com/calamidad383/Nexo/releases/latest';
+export const downloadUrl = (file: string) => `https://github.com/calamidad383/Nexo/releases/latest/download/${file}`;
+export const meta = (title: string, description: string) => [{ title: `${title} · Nexora` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} · Nexora` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }];
